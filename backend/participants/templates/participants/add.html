@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Add Training Record</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:40px;
+}
+
+input,select{
+width:300px;
+padding:8px;
+margin-bottom:15px;
+}
+
+button{
+background:#1a3c6e;
+color:white;
+padding:10px 20px;
+border:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Add Training Record</h2>
+
+<form method="post">
+
+{% csrf_token %}
+
+<label>Participant Name</label><br>
+<input type="text" name="name"><br>
+
+<label>Company</label><br>
+<input type="text" name="company"><br>
+
+<label>Department</label><br>
+<input type="text" name="department"><br>
+
+<label>Type of Training</label><br>
+<input type="text" name="training_type" placeholder="Enter training type"><br>
+
+<label>Training From</label><br>
+<input type="date" name="date_from"><br>
+
+<label>Training To</label><br>
+<input type="date" name="date_to"><br>
+
+<label>Modules (for recurrent training)</label><br>
+
+<select name="modules" multiple>
+
+{% for m in modules %}
+
+<option value="{{ m.id }}">
+{{ m.name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<br>
+
+<button type="submit">
+
+Save Record
+
+</button>
+
+</form>
+
+</body>
+
+</html>
